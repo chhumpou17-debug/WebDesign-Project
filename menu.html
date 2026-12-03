@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Weekend Coffee | Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><nav class="navbar container">
+    <a class="logo" href="index.html"><span class="logo-mark">W</span><span>The Weekend <small>C O F F E E</small></span></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a class="active" href="menu.html">Menu</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a class="cart-link" href="cart.html">Cart <span class="cart-count">0</span></a></li>
+    </ul>
+  </nav></header>
+  <main>
+    <section class="section container menu-section">
+      <div class="menu-tools">
+        <div><p class="eyebrow">OUR MENU</p><h2>Find your favorite.</h2></div>
+        <label class="search-box"><span>⌕</span><input id="menu-search" type="search" placeholder="Search coffee..." aria-label="Search coffee products"></label>
+      </div>
+      <div class="filter-buttons" aria-label="Filter menu categories">
+        <button class="filter-btn active" data-category="All">All</button>
+        <button class="filter-btn" data-category="Espresso">Espresso</button>
+        <button class="filter-btn" data-category="Milk-Based">Milk-Based</button>
+        <button class="filter-btn" data-category="Iced Coffee">Iced Coffee</button>
+        <button class="filter-btn" data-category="Special Drinks">Special Drinks</button>
+      </div>
+      <div id="product-grid" class="product-grid" aria-live="polite"></div>
+      <p id="no-products" class="empty-message hidden">No coffee found. Try another search.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+    <a class="logo footer-logo" href="index.html">
+      <span class="logo-mark">W</span><span>The Weekend <small>C O F F E E</small></span></a>
+    </div>
+  </footer>
+</body>
+</html>

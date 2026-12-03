@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Weekend Coffee | Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">W</span>
+      <span>The Weekend <small>C O F F E E</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a class="active" href="contact.html">Contact</a></li>
+      <li><a class="cart-link" href="cart.html">Cart <span class="cart-count">0</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+ 
+    <section class="section container contact-layout">
+      <div class="contact-info reveal">
+        <p class="eyebrow">GET IN TOUCH</p>
+        <h2>Let's start a <em>conversation.</em></h2>
+        <p>Visit us or send a message. Replace the sample contact details below with your actual project information.</p>
+        <div class="contact-detail">
+          <span>EMAIL</span>
+          <a href="mailto:hello@theweekendcoffee.example">hello@theweekendcoffee.example</a>
+        </div>
+        <div class="contact-detail">
+          <span>PHONE</span>
+          <a href="tel:+85512345678">+855 12 345 678 </a>
+        </div>
+        <div class="contact-detail">
+          <span>LOCATION</span>
+          <p>Phnom Penh, Cambodia </p>
+        </div>
+
+        <div class="social-links">
+          <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">Facebook ↗
+            <img src="https://www.svgrepo.com/show/448224/facebook.svg " alt="facebook">
+          </a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram ↗ 
+            <img src="https://www.svgrepo.com/show/452229/instagram-1.svg" alt="instagram">
+          </a>
+          <a href="https://telegram.org/" target="_blank" rel="noreferrer">Telegram ↗
+            <img src="https://www.svgrepo.com/show/452115/telegram.svg" alt="telegram">
+          </a>
+        </div>
+
+      </div>
+      <form id="contact-form" class="contact-form reveal" novalidate>
+        <h2>Send us a message</h2>
+        <div class="form-row">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" placeholder="Enter your name">
+          <small class="error-message"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com">
+          <small class="error-message"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="subject">Subject</label>
+          <input id="subject" name="subject" type="text" placeholder="What is this about?">
+          <small class="error-message"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="message">Your message</label>
+          <textarea id="message" name="message" rows="2" placeholder="Write your message here..."></textarea>
+          <small class="error-message"></small>
+        </div>
+
+        <button class="btn btn-primary btn-full" type="submit">Send message <span>↗</span></button>
+        <p id="form-success" class="form-success hidden" role="status">Thank you! Your message passed the demo form validation.</p>
+        
+      </form>
+    </section>
+</main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+    <a class="logo footer-logo" href="index.html">
+      <span class="logo-mark">W</span>
+      <span>The Weekend <small>C O F F E E</small></span>
+    </a>
+    <a href="mailto:hello@theweekendcoffee.example">hello@theweekendcoffee.example</a>
+    <div class="social-links">
+          <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">Facebook ↗
+            <img src="https://www.svgrepo.com/show/448224/facebook.svg " alt="facebook">
+          </a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram ↗ 
+            <img src="https://www.svgrepo.com/show/452229/instagram-1.svg" alt="instagram">
+          </a>
+          <a href="https://telegram.org/" target="_blank" rel="noreferrer">Telegram ↗
+            <img src="https://www.svgrepo.com/show/452115/telegram.svg" alt="telegram">
+          </a>
+  </footer>
+</body>
+</html>
