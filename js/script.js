@@ -6,15 +6,22 @@
 
 // 1. Product data: an array containing objects.
 const products = [
-  { id: 1, name: "Espresso", category: "Espresso", price: 2.50, description: "A rich and bold single shot of coffee.", image: "images/54c8e582-6166-4c24-9e96-6f4e527377db.webp" },
-  { id: 2, name: "Americano", category: "Espresso", price: 3.00, description: "Espresso softened with hot water.", image: "images/Gemini_Generated_Image_orabsxorabsxorab.jpg" },
-  { id: 3, name: "Cappuccino", category: "Milk-Based", price: 3.50, description: "Espresso with steamed milk and silky foam.", image: "images/1509042239860-f550ce710b93.webp" },
-  { id: 4, name: "Café Latte", category: "Milk-Based", price: 3.75, description: "Smooth espresso blended with warm milk.", image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85" },
-  { id: 5, name: "Iced Americano", category: "Iced Coffee", price: 3.00, description: "Refreshing espresso poured over ice.", image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85" },
-  { id: 6, name: "Iced Latte", category: "Iced Coffee", price: 3.75, description: "Chilled milk and espresso over ice.", image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85" },
-  { id: 7, name: "Chocolate Mocha", category: "Special Drinks", price: 4.25, description: "Espresso, chocolate, and steamed milk.", image: "images/Gemini_Generated_Image_sgdqqpsgdqqpsgdq.jpg" },
-  { id: 8, name: "Caramel Macchiato", category: "Special Drinks", price: 4.50, description: "Milk, espresso, and sweet caramel.", image: "images/Gemini_Generated_Image_qnmc2cqnmc2cqnmc.jpg" },
-  { id: 9, name: "Macha latte", category: "Special Drinks", price: 4.00, description: "A creamy latte with a hint of vanilla.", image: "images/Gemini_Generated_Image_5lkk505lkk505lkk.jpg" }
+  { id: 1, name: "Espresso", category: "Espresso", price: 2.50, description: "A rich and bold single shot of coffee.", image: "https://i.pinimg.com/736x/33/5b/c2/335bc2d88a384580ea8bd59330693ed1.jpg" },
+  { id: 2, name: "Americano", category: "Espresso", price: 3.00, description: "Espresso softened with hot water.", image: "https://i.pinimg.com/736x/2d/d3/be/2dd3be393ccbabd5c8273bd4b8d6f16a.jpg" },
+  { id: 3, name: "Cappuccino", category: "Milk-Based", price: 3.50, description: "Espresso with steamed milk and silky foam.", image: "https://i.pinimg.com/736x/6f/e1/11/6fe111d94ca6ab10e81c9bd96328a82d.jpg" },
+  { id: 4, name: "Café Latte", category: "Milk-Based", price: 3.75, description: "Smooth espresso blended with warm milk.", image: "https://i.pinimg.com/736x/f8/dc/80/f8dc801a2a6079b77af05a1dc4373196.jpg" },
+  { id: 5, name: "Iced Americano", category: "Iced Coffee", price: 3.00, description: "Refreshing espresso poured over ice.", image: "https://i.pinimg.com/736x/f8/1e/a9/f81ea9ef43f5a7874000050c1bcb05d4.jpg" },
+  { id: 6, name: "Iced Latte", category: "Iced Coffee", price: 3.75, description: "Chilled milk and espresso over ice.", image: "https://i.pinimg.com/736x/2e/f2/59/2ef2599d258c67efe5df7ef3024cdb61.jpg" },
+  { id: 7, name: "Chocolate Mocha", category: "Espresso", price: 4.25, description: "Espresso, chocolate, and steamed milk.", image: "https://i.pinimg.com/736x/74/1c/34/741c34456e95548f560a5153dafc13e5.jpg" },
+  { id: 8, name: "Ice lemon tea", category: "Special Drinks", price: 4.50, description: "Crisp, citrusy, and lightly herbal over ice.", image: "https://i.pinimg.com/736x/c9/8d/c5/c98dc5decbdddb6eb974c7f3458489c7.jpg" },
+  { id: 9, name: "Milk tea", category: "Milk-Based", price: 4.00, description: "A creamy latte with a hint of vanilla.", image: "https://i.pinimg.com/736x/1f/ad/3e/1fad3ecea5d5ab66b814a8e01d79eedd.jpg" },
+  { id: 10, name: "Banana smoothie", category: "Special Drinks", price: 4.50, description: "Fresh ripe bananas blended with creamy milk and ice for a smooth, refreshing treat.", image: "https://i.pinimg.com/736x/a6/86/8d/a6868db0102bc76cf5a7a137ed7af555.jpg" },
+  { id: 11, name: "Iced Brown Sugar", category: "Espresso", price: 4.00, description: "Rich caramelized brown sugar syrup swirled with fresh creamy milk and chewy tapioca pearls over ice.", image: "https://i.pinimg.com/736x/b0/b1/f5/b0b1f5b8dcb63fab2567909bad924280.jpg" },
+  { id: 12, name: "Iced Mango Tea", category: "Espresso", price: 4.50, description: "Refreshing brewed tea infused with sweet, tropical mango puree and served chilled over ice.", image: "https://i.pinimg.com/736x/97/df/b6/97dfb6b837d57b1bb2dc1355e119ca2e.jpg" },
+  { id: 13, name: "Green Tea", category: "Special Drinks", price: 4.00, description: "Creamy green tea blended with chewy, sweet tapioca pearls for a refreshing treat.", image: "https://i.pinimg.com/1200x/d7/62/93/d76293c6fda260e675f50f7ac65e4460.jpg" },
+  { id: 14, name: "Iced macha latte", category: "Special Drinks", price: 4.00, description: "Vibrant Japanese green tea whisked smooth and layered over chilled milk and ice.", image: "https://i.pinimg.com/736x/5b/77/23/5b772315fa2a62ebf465d7e33d7f83e6.jpg" },
+  { id: 15, name: "Hot macha latte", category: "Special Drinks", price: 4.00, description: "Smoothly whisked Japanese matcha topped with warm, velvety steamed milk.", image: "https://i.pinimg.com/736x/92/a7/60/92a76064b2329d7f8202b3b5586a361b.jpg" }
+
 ];
 
 // 2. Read the cart from localStorage.
