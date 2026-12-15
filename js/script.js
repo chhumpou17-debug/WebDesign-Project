@@ -1,8 +1,3 @@
-// ============================================
-// THE WEEKEND COFFEE - JavaScript
-// Concepts: arrays, objects, functions, DOM,
-// events, localStorage, filtering and validation.
-// ============================================
 
 // 1. Product data: an array containing objects.
 const products = [
