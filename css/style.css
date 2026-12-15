@@ -454,6 +454,7 @@ h2 {
   padding-top: 70px; 
 }
 .menu-tools { 
+  margin-bottom: 32px; 
   display: flex; 
   justify-content: space-between; 
   align-items: end; 
@@ -843,9 +844,9 @@ h2 {
   opacity: 1; 
   transform: translateY(0); 
 }
-.reveal { 
-  opacity: 0; 
-  transform: translateY(24px); 
+.reveal {
+  opacity: 1;
+  transform: none; 
   transition: opacity .7s ease, transform .7s ease; 
 } 
 .reveal.visible { 
@@ -973,3 +974,4 @@ h2 {
     gap: 17px; 
   }
 }
+
