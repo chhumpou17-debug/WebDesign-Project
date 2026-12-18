@@ -209,6 +209,7 @@ h2 {
   position: relative; 
   z-index: 1; 
   padding-block: 100px; 
+  
 }
 .hero h1 { 
   font-size: clamp(3.2rem, 7vw, 6.2rem); 
@@ -596,7 +597,7 @@ h2 {
 }
 .cart-item { 
   display: grid; 
-  grid-template-columns: 105px 1fr auto; 
+  grid-template-columns: 95px minmax(0, 1fr) auto; 
   gap: 20px; 
   align-items: center; 
   padding: 20px 0; 
@@ -907,8 +908,10 @@ h2 {
     background-position: 60% center; 
   }
   .hero-content { 
-    padding-block: 80px; 
+    padding-block: 80px;
+
   }
+
   .hero h1 { 
     font-size: clamp(2.9rem, 13vw, 4.4rem); }
   .hero-actions { 
@@ -955,7 +958,7 @@ h2 {
     width: 100%; 
   }
   .cart-item { 
-    grid-template-columns: 82px 1fr; 
+    grid-template-columns: 82px minmax(0, 1fr); 
     gap: 13px; 
   }
   .cart-item img { 
@@ -974,4 +977,5 @@ h2 {
     gap: 17px; 
   }
 }
+
 
