@@ -1,217 +1,172 @@
-// The Weekend Coffee - shopping cart
-const CART_KEY = "cart";
 
+const addButtons = document.querySelectorAll(".add-btn");
+
+const CART_KEY = "weekendCart";
+
+/* ---------- Helpers (shared by all pages) ---------- */
 function getCart() {
-    try {
-        return JSON.parse(localStorage.getItem(CART_KEY)) || [];
-    } catch (error) {
-        console.error("Could not read cart data:", error);
-        return [];
+  try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+  catch (e) { return []; }
+}
+function saveCart(cart) {
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  updateBadge();
+}
+function money(n) { return "$" + n.toFixed(2); }
+function cartCount(cart) { return cart.reduce((sum, i) => sum + i.qty, 0); }
+function cartTotal(cart) { return cart.reduce((sum, i) => sum + i.price * i.qty, 0); }
+function esc(text) {
+  return String(text).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function showToast(message) {
+  let toast = document.querySelector(".toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.className = "toast";
+    toast.style.cssText = "top:96px;bottom:auto;right:24px;";
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 2800);
+}
+
+/* ---------- Navbar: cart badge + mobile menu button ---------- */
+function updateBadge() {
+  const n = cartCount(getCart());
+  document.querySelectorAll(".cart-count").forEach(b => b.textContent = n);
+}
+updateBadge();
+
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", open);
+    menuToggle.textContent = open ? "✕" : "☰";
+  });
+}
+
+addButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const card = btn.closest(".product-card");
+    const name = card.querySelector("h3").textContent.trim();
+    const cart = getCart();
+    const item = cart.find(i => i.name === name);
+    if (item) {
+      item.qty++;
+    } else {
+      cart.push({
+        name: name,
+        price: parseFloat(card.querySelector(".product-price").textContent.replace("$", "")),
+        image: card.querySelector("img").src,
+        qty: 1
+      });
     }
-}
+    saveCart(cart);                       // also updates the navbar number
 
-let cart = getCart();
-
-function saveCart() {
-    localStorage.setItem(CART_KEY, JSON.stringify(cart));
-}
-
-function money(amount) {
-    return "$" + Number(amount).toFixed(2);
-}
-
-function updateCartCount() {
-    const count = cart.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
-
-    document.querySelectorAll(".cart-count").forEach(element => {
-        element.textContent = count;
-    });
-}
-
-// Menu page: add the selected drink to the cart.
-function setupAddToCart() {
-    document.querySelectorAll(".add-btn").forEach(button => {
-        button.addEventListener("click", () => {
-            const productCard = button.closest(".product-card");
-            if (!productCard) return;
-
-            const nameElement = productCard.querySelector("h3");
-            const priceElement = productCard.querySelector(".product-price");
-            const imageElement = productCard.querySelector("img");
-
-            if (!nameElement || !priceElement) {
-                console.error("A product is missing its name or price.");
-                return;
-            }
-
-            const name = nameElement.textContent.trim();
-            const price = Number(priceElement.textContent.replace(/[^0-9.]/g, ""));
-            const image = imageElement ? imageElement.getAttribute("src") : "";
-
-            if (!Number.isFinite(price)) {
-                alert("Sorry, this product has an invalid price.");
-                return;
-            }
-
-            const existingItem = cart.find(item => item.name === name);
-
-            if (existingItem) {
-                existingItem.quantity += 1;
-            } else {
-                cart.push({ name, price, image, quantity: 1 });
-            }
-
-            saveCart();
-            updateCartCount();
-
-            const originalText = button.textContent;
-            button.textContent = "Added ?";
-            setTimeout(() => button.textContent = originalText, 900);
-        });
-    });
-}
-
-// Cart page: draw each product and calculate the order total.
-function displayCart() {
-    const cartItems = document.getElementById("cart-items");
-    if (!cartItems) return; // This is not the cart page.
-
-    const cartContent = document.getElementById("cart-content");
-    const emptyCart = document.getElementById("empty-cart");
-    let total = 0;
-    let itemCount = 0;
-
-    cartItems.innerHTML = "";
-
-    cart.forEach((item, index) => {
-        const quantity = Number(item.quantity) || 0;
-        const price = Number(item.price) || 0;
-        const subtotal = price * quantity;
-
-        total += subtotal;
-        itemCount += quantity;
-
-        const row = document.createElement("article");
-        row.className = "cart-item";
-
-        const image = document.createElement("img");
-        image.src = item.image || "";
-        image.alt = item.name;
-        image.loading = "lazy";
-        if (!item.image) image.hidden = true;
-
-        const details = document.createElement("div");
-        const name = document.createElement("h3");
-        name.textContent = item.name;
-        const unitPrice = document.createElement("p");
-        unitPrice.textContent = money(price);
-
-        const controls = document.createElement("div");
-        controls.className = "quantity-control";
-
-        const decrease = document.createElement("button");
-        decrease.type = "button";
-        decrease.textContent = "-";
-        decrease.setAttribute("aria-label", "Decrease " + item.name);
-        decrease.addEventListener("click", () => changeQuantity(index, -1));
-
-        const quantityText = document.createElement("span");
-        quantityText.textContent = quantity;
-
-        const increase = document.createElement("button");
-        increase.type = "button";
-        increase.textContent = "+";
-        increase.setAttribute("aria-label", "Increase " + item.name);
-        increase.addEventListener("click", () => changeQuantity(index, 1));
-
-        controls.append(decrease, quantityText, increase);
-
-        const remove = document.createElement("button");
-        remove.type = "button";
-        remove.className = "remove-btn";
-        remove.textContent = "Remove";
-        remove.addEventListener("click", () => removeItem(index));
-
-        details.append(name, unitPrice, controls, remove);
-
-        const itemSubtotal = document.createElement("strong");
-        itemSubtotal.className = "cart-item-price";
-        itemSubtotal.textContent = money(subtotal);
-
-        row.append(image, details, itemSubtotal);
-        cartItems.appendChild(row);
-    });
-
-    const label = document.getElementById("cart-item-label");
-    const summaryCount = document.getElementById("summary-count");
-    const subtotalElement = document.getElementById("cart-subtotal");
-    const totalElement = document.getElementById("cart-total");
-
-    if (label) label.textContent = itemCount + (itemCount === 1 ? " item" : " items");
-    if (summaryCount) summaryCount.textContent = itemCount;
-    if (subtotalElement) subtotalElement.textContent = money(total);
-    if (totalElement) totalElement.textContent = money(total);
-
-    if (cartContent) cartContent.style.display = itemCount === 0 ? "none" : "grid";
-    if (emptyCart) emptyCart.classList.toggle("hidden", itemCount !== 0);
-}
-
-function changeQuantity(index, amount) {
-    if (!cart[index]) return;
-
-    cart[index].quantity += amount;
-    if (cart[index].quantity <= 0) {
-        cart.splice(index, 1);
-    }
-
-    saveCart();
-    updateCartCount();
-    displayCart();
-}
-
-function removeItem(index) {
-    if (!cart[index]) return;
-    cart.splice(index, 1);
-    saveCart();
-    updateCartCount();
-    displayCart();
-}
-
-function setupCartButtons() {
-    const clearButton = document.getElementById("clear-cart");
-    if (clearButton) {
-        clearButton.addEventListener("click", () => {
-            cart = [];
-            saveCart();
-            updateCartCount();
-            displayCart();
-        });
-    }
-
-    const checkoutButton = document.getElementById("checkout-btn");
-    if (checkoutButton) {
-        checkoutButton.addEventListener("click", () => {
-            if (cart.length === 0) {
-                alert("Your cart is empty!");
-                return;
-            }
-
-            const orderTotal = cart.reduce(
-                (sum, item) => sum + Number(item.price) * Number(item.quantity), 0
-            );
-            alert("Thank you! Your demo order total is " + money(orderTotal) + ".");
-
-            cart = [];
-            saveCart();
-            updateCartCount();
-            displayCart();
-        });
-    }
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    setupAddToCart();
-    setupCartButtons();
-    updateCartCount();
-    displayCart();
+    btn.textContent = "Added ✓";
+    setTimeout(() => btn.textContent = "Add to cart +", 900);
+  });
 });
+
+/* ---------- Cart page: show items, change quantity, remove, clear, checkout ---------- */
+const cartItemsBox = document.getElementById("cart-items");
+if (cartItemsBox) {
+  const renderCart = () => {
+    const cart = getCart();
+    const n = cartCount(cart);
+    const sum = cartTotal(cart);
+
+    // show the cart or the "empty" message
+    document.getElementById("cart-content").classList.toggle("hidden", cart.length === 0);
+    document.getElementById("empty-cart").classList.toggle("hidden", cart.length > 0);
+
+    document.getElementById("cart-item-label").textContent = n + (n === 1 ? " item" : " items");
+    document.getElementById("summary-count").textContent = n;
+    document.getElementById("cart-subtotal").textContent = money(sum);
+    document.getElementById("cart-total").textContent = money(sum);
+
+    cartItemsBox.innerHTML = cart.map(i => `
+      <div class="cart-item">
+        <img src="${esc(i.image)}" alt="${esc(i.name)}">
+        <div>
+          <h3>${esc(i.name)}</h3>
+          <p>${money(i.price)} each</p>
+          <div class="quantity-control">
+            <button data-action="minus" data-name="${esc(i.name)}" aria-label="Decrease quantity">−</button>
+            <span>${i.qty}</span>
+            <button data-action="plus" data-name="${esc(i.name)}" aria-label="Increase quantity">+</button>
+          </div>
+          <div><button class="remove-btn" data-action="remove" data-name="${esc(i.name)}">Remove</button></div>
+        </div>
+        <div class="cart-item-price">${money(i.price * i.qty)}</div>
+      </div>`).join("");
+  };
+
+  // one listener for all the +, − and Remove buttons (event delegation)
+  cartItemsBox.addEventListener("click", e => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    let cart = getCart();
+    const item = cart.find(i => i.name === btn.dataset.name);
+    if (!item) return;
+
+    if (btn.dataset.action === "plus") item.qty++;
+    if (btn.dataset.action === "minus") item.qty--;
+    if (btn.dataset.action === "remove" || item.qty <= 0) cart = cart.filter(i => i !== item);
+
+    saveCart(cart);
+    renderCart();
+  });
+
+  document.getElementById("clear-cart").addEventListener("click", () => {
+    saveCart([]);
+    renderCart();
+  });
+
+  document.getElementById("checkout-btn").addEventListener("click", () => {
+    saveCart([]);
+    renderCart();
+    showToast("Thank you! Your demo order has been placed ☕");
+  });
+
+  renderCart();
+}
+
+/* ---------- Contact page: form validation ---------- */
+const contactForm = document.getElementById("contact-form");
+if (contactForm) {
+  const nameInput = document.getElementById("name");
+  const emailInput = document.getElementById("email");
+  const messageInput = document.getElementById("message");
+  const success = document.getElementById("form-success");
+
+  // show or clear the error under one field; returns true when the field is OK
+  const setError = (input, msg) => {
+    input.classList.toggle("invalid", msg !== "");
+    input.parentElement.querySelector(".error-message").textContent = msg;
+    return msg === "";
+  };
+
+  const checkName = () => setError(nameInput, nameInput.value.trim().length < 2 ? "Please enter your name (at least 2 letters)." : "");
+  const checkEmail = () => setError(emailInput, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim()) ? "" : "Please enter a valid email address.");
+  const checkMessage = () => setError(messageInput, messageInput.value.trim().length < 10 ? "Your message should be at least 10 characters." : "");
+
+  // clear the error as soon as the user fixes the field
+  nameInput.addEventListener("input", checkName);
+  emailInput.addEventListener("input", checkEmail);
+  messageInput.addEventListener("input", checkMessage);
+
+  contactForm.addEventListener("submit", e => {
+    e.preventDefault();
+    success.classList.add("hidden");
+    // run all three checks (no short-circuit, so every error shows)
+    const ok = [checkName(), checkEmail(), checkMessage()].every(Boolean);
+    if (ok) {
+      contactForm.reset();
+      success.classList.remove("hidden");
+    }
+  });
+}
