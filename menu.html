@@ -18,7 +18,6 @@
       <li><a href="about.html">About Us</a></li>
       <li><a class="active" href="menu.html">Menu</a></li>
       <li><a href="contact.html">Contact</a></li>
-      <li><a class="cart-link" href="cart.html">Cart <span class="cart-count">0</span></a></li>
     </ul>
     </nav>
   </header>
@@ -160,6 +159,35 @@
     </section>
   </main>
 
+
+    <!-- Floating cart summary -->
+    <div class="inline-cart-bar" id="inline-cart-bar" aria-live="polite">
+      <button class="inline-cart-open" id="open-cart" type="button" aria-label="Open selected items">
+        <span class="inline-cart-icon">🛒</span>
+        <span class="inline-cart-count" id="inline-cart-count">0</span>
+        <span class="inline-cart-total" id="inline-cart-total">$0.00</span>
+      </button>
+      <button class="inline-cart-submit" id="open-cart-submit" type="button">View cart</button>
+    </div>
+
+    <!-- Selected items panel -->
+    <div class="cart-drawer-backdrop hidden" id="cart-backdrop"></div>
+    <section class="cart-drawer hidden" id="cart-drawer" aria-label="Selected items">
+      <div class="drawer-handle"></div>
+      <div class="drawer-heading">
+        <h2>Selected</h2>
+        <button type="button" id="clear-inline-cart" class="drawer-clear">♧ Clear</button>
+      </div>
+      <div class="drawer-items" id="drawer-items"></div>
+      <div class="drawer-footer">
+        <div class="drawer-total">
+          <span id="drawer-count">0 items</span>
+          <strong id="drawer-total">$0.00</strong>
+        </div>
+        <button type="button" class="drawer-checkout" id="checkout-inline-cart">Submit order</button>
+      </div>
+    </section>
+
   <footer class="site-footer">
     <div class="container footer-inner">
       <a href="mailto:hello@theweekendcoffee.com">hello@theweekendcoffee.com</a>
@@ -178,4 +206,5 @@
   
 </body>
 </html>
+        
         
