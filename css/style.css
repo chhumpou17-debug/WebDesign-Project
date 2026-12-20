@@ -242,24 +242,10 @@ h2 {
   border-bottom: 1px solid var(--caramel); 
   padding-bottom: 5px; 
 }
-/* .text-link span { 
-  transition: transform .2s ease; 
-} */
-/* .text-link:hover span { 
-  transform: translateX(5px); 
-} */
+
 .light-link { 
   color: white; 
 }
-/* .hero-note { 
-  position: absolute; 
-  right: 30px; 
-  bottom: 28px; 
-  font-size: .65rem; 
-  letter-spacing: .2em; 
-  color: #ead9c8; 
-  writing-mode: vertical-rl; 
-} */
 
 /* Home content */
 .intro-section { 
@@ -322,22 +308,7 @@ h2 {
   color: var(--muted); 
   font-size: .86rem; 
 }
-/* .quote-band { 
-  padding: 75px 0; 
-  text-align: center; 
-  background: var(--brown); 
-  color: white; 
-}  
-.quote-band p { 
-  font: 600 clamp(1.8rem, 4vw, 3rem) "Playfair Display", serif; 
-}
-.quote-band span { 
-  display: block; 
-  color: #d6b18b; 
-  letter-spacing: .18em; 
-  font-size: .65rem; 
-  margin-top: 16px; 
-}  */
+
  /* Interior page hero */
 .page-hero { 
   min-height: 340px; 
@@ -436,9 +407,6 @@ h2 {
 }
 .menu-tools { 
   margin-bottom: 32px; 
-  /* display: flex; 
-  justify-content: space-between;  */
-  /* align-items: end;  */
   gap: 25px; 
 } 
 .menu-tools h2 { 
@@ -483,13 +451,10 @@ h2 {
   align-items: start; 
   gap: 10px; 
 }
-/* .product-card h3 { 
-  font-size: 1.35rem; 
-} */
+
 .product-price { 
   font-weight: 700; 
   color: var(--coffee); 
-  /* white-space: nowrap;  */
 }
 .product-card p { 
   min-height: 48px; 
@@ -509,11 +474,6 @@ h2 {
   background: var(--brown); 
   color: white; 
 }
-/* .empty-message { 
-  text-align: center; 
-  padding: 40px; 
-  color: var(--muted); 
-} */
  /* Cart */
 .cart-section { 
   min-height: 420px; 
