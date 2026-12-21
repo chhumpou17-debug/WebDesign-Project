@@ -11,7 +11,6 @@
   --border: #e8dfd4;
   --shadow: 0 18px 50px rgba(53, 32, 22, .10);
 }
-
 * { 
   box-sizing: border-box; 
   margin: 0; 
@@ -68,8 +67,9 @@ h2 {
 .hidden { 
   display: none !important; 
 }
-
-/* Header and navigation: Flexbox */
+/* ==================================================
+   SHARED: HEADER, LOGO, NAVIGATION (used on all pages)
+   ================================================== */
 .site-header { 
   height: 82px; 
   background: rgba(255,253,249,.96); 
@@ -161,8 +161,9 @@ h2 {
   font-size: 1.6rem; 
   color: var(--brown); 
 }
-
-/* Buttons */
+/* ==================================================
+   SHARED: BUTTON STYLES (used on multiple pages)
+   ================================================== */
 .btn { 
   display: inline-flex; 
   justify-content: center; 
@@ -190,7 +191,9 @@ h2 {
 .btn-full { 
   width: 100%; 
 }
-/* Home hero */
+/* ==================================================
+   HOME PAGE: HERO / MAIN BANNER
+   ================================================== */
 .hero { 
   min-height: 650px; 
   position: relative; 
@@ -208,8 +211,7 @@ h2 {
 .hero-content { 
   position: relative; 
   z-index: 1; 
-  padding-block: 100px; 
-  
+  padding-block: 100px;   
 }
 .hero h1 { 
   font-size: clamp(3.2rem, 7vw, 6.2rem); 
@@ -242,12 +244,12 @@ h2 {
   border-bottom: 1px solid var(--caramel); 
   padding-bottom: 5px; 
 }
-
 .light-link { 
   color: white; 
 }
-
-/* Home content */
+/* ==================================================
+   HOME PAGE: INTRODUCTION AND FEATURED PRODUCTS
+   ================================================== */
 .intro-section { 
   display: grid; 
   grid-template-columns: .85fr 1.15fr; 
@@ -276,8 +278,7 @@ h2 {
 .featured-grid { 
   display: grid; 
   grid-template-columns: repeat(3, 1fr); 
-  gap: 25px; 
-  
+  gap: 25px;   
 }
 .feature-card { 
   background: var(--white); 
@@ -299,7 +300,6 @@ h2 {
 .feature-card div { 
   padding: 23px; 
 }
-
 .feature-card h3 { 
   font-size: 1.4rem; 
   margin: 9px 0; 
@@ -308,8 +308,9 @@ h2 {
   color: var(--muted); 
   font-size: .86rem; 
 }
-
- /* Interior page hero */
+/* ==================================================
+   SHARED: INNER-PAGE BANNER (About, Menu, Contact)
+   ================================================== */
 .page-hero { 
   min-height: 340px; 
   display: flex; 
@@ -344,8 +345,9 @@ h2 {
 .about-hero { 
   background-image: url("../images/photo_2026-11-29_22-20-01.jpg"); 
 }
-
-/* About page: Grid */
+/* ==================================================
+   ABOUT US PAGE: STORY, IMAGES, AND VALUES
+   ================================================== */
 .story-layout { 
   display: grid; 
   grid-template-columns: 1fr 1fr; 
@@ -358,8 +360,7 @@ h2 {
 }
 .story-copy p { 
   color: var(--muted); 
-  margin-top: 20px;
-   
+  margin-top: 20px;  
 }
 .values-section { 
   background: var(--cream); 
@@ -384,9 +385,6 @@ h2 {
   color: var(--muted); 
   max-width: 400px; 
 }
-/* .value-number { 
-  color: rgba(116,75,50,.10); 
-} */
 .value-card-dark { 
   background: var(--brown); 
   color: white; 
@@ -394,14 +392,9 @@ h2 {
 .value-card-dark p:not(.eyebrow) { 
   color: #d7c7ba; 
 }
-/* .about-bottom { 
-  text-align: center; 
-}
-.about-bottom h2 { 
-  margin-bottom: 28px; 
-} */
-
- /* Menu */
+/* ==================================================
+   MENU PAGE: MENU TITLE, PRODUCT GRID, PRODUCT CARDS
+   ================================================== */
 .menu-section { 
   padding-top: 70px; 
 }
@@ -412,7 +405,6 @@ h2 {
 .menu-tools h2 { 
   font-size: 2.7rem; 
 } 
-
 .product-grid { 
   display: grid; 
   grid-template-columns: repeat(3, 1fr); 
@@ -451,7 +443,6 @@ h2 {
   align-items: start; 
   gap: 10px; 
 }
-
 .product-price { 
   font-weight: 700; 
   color: var(--coffee); 
@@ -474,10 +465,9 @@ h2 {
   background: var(--brown); 
   color: white; 
 }
- /* Cart */
-.cart-section { 
-  min-height: 420px; 
-}
+/* ==================================================
+   CART PAGE: CART ITEMS AND ORDER SUMMARY
+   ================================================== */
 .cart-layout { 
   display: grid; 
   grid-template-columns: 1.5fr .8fr; 
@@ -595,8 +585,9 @@ h2 {
   color: var(--muted); 
   margin: 12px 0 25px; 
 }
-
- /* Contact form */
+/* ==================================================
+   CONTACT PAGE: CONTACT DETAILS, SOCIAL LINKS, AND FORM
+   ================================================== */
 .contact-layout { 
   display: grid; 
   grid-template-columns: .85fr 1.15fr; 
@@ -693,8 +684,9 @@ h2 {
   font-size: .85rem; 
   font-weight: 700; 
 }
-
-/* Footer */
+/* ==================================================
+   SHARED: FOOTER (used on all pages)
+   ================================================== */
 .site-footer { 
   background: #24160f; 
   color: #f7f1e8; 
@@ -714,8 +706,9 @@ h2 {
 .footer-links a:hover { 
   color: #e5c5a3; 
 }
-
-/* Toast and animations */
+/* ==================================================
+   SHARED: NOTIFICATIONS AND ANIMATIONS
+   ================================================== */
 .toast { 
   position: fixed; 
   right: 24px; 
@@ -744,7 +737,6 @@ h2 {
 .reveal.visible { 
   opacity: 1; 
   transform: translateY(0); 
-
 }
 @keyframes cardIn { 
   from { opacity: 0; 
@@ -755,7 +747,8 @@ h2 {
     scroll-behavior: auto !important; 
     animation-duration: .01ms !important; 
     transition-duration: .01ms !important; 
-  } .reveal { 
+  } 
+  .reveal { 
     opacity: 1; 
     transform: none; 
   } 
@@ -860,9 +853,9 @@ h2 {
     gap: 17px; 
   }
 }
-
-
-/* ---------- Inline menu cart ---------- */
+/* ==================================================
+   MENU PAGE: FIXED CART BAR AND CART DRAWER
+   ================================================== */
 .inline-cart-bar {
   position: fixed;
   z-index: 150;
@@ -914,7 +907,6 @@ h2 {
   cursor: pointer;
 }
 .inline-cart-submit:hover, .drawer-checkout:hover { background: var(--brown-2); }
-
 .cart-drawer-backdrop {
   position: fixed;
   inset: 0;
@@ -1033,7 +1025,9 @@ h2 {
 body.cart-drawer-open { 
   overflow: hidden; 
 }
-/* ---------- Responsive layout: laptop, tablet and phone ---------- */
+/* ==================================================
+   SHARED: RESPONSIVE DESIGN FOR ALL PAGES
+   ================================================== */
 /* Laptop / desktop */
 @media (min-width: 1200px) {
   .container { 
@@ -1046,7 +1040,6 @@ body.cart-drawer-open {
     width: min(620px, calc(100% - 48px)); 
   }
 }
-
 /* Tablet */
 @media (min-width: 681px) and (max-width: 900px) {
   .container { 
@@ -1070,7 +1063,6 @@ body.cart-drawer-open {
     width: min(700px, 100%); 
   }
 }
-
 /* Phone */
 @media (max-width: 680px) {
   .container { 
@@ -1152,27 +1144,4 @@ body.cart-drawer-open {
     min-width: 125px; 
     padding: 13px 16px; 
   }
-}
-
-/* Very narrow phones */
-@media (max-width: 380px) {
-  .product-grid { grid-template-columns: 1fr; }
-  .product-card img { height: 210px; }
-  .product-card-top { 
-    flex-direction: row; 
-    align-items: center; 
-  }
-  .product-card p { min-height: 0; }
-  .inline-cart-open { gap: 5px; }
-  .inline-cart-total { font-size: .9rem; }
-  .inline-cart-submit { padding: 11px 12px; }
-}
-
-/* Keyboard accessibility */
-.inline-cart-submit:focus-visible,
-.drawer-checkout:focus-visible,
-.drawer-quantity button:focus-visible,
-.inline-cart-open:focus-visible {
-  outline: 3px solid var(--caramel);
-  outline-offset: 3px;
 }
